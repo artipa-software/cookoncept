@@ -1,0 +1,71 @@
+﻿@model RegisterB2BModel
+@{
+    Layout = "_ColumnsOne";
+
+    //title
+    Html.AddTitleParts(T("PageTitle.RegisterB2B").Text);
+    //page class
+    Html.AppendPageCssClassParts("html-registration-page");
+}
+
+<div class="page registration-page">
+    <div class="page-title">
+        <h1>@T("Account.RegisterB2B")</h1>
+
+        
+    </div>
+
+    <div class="page-body">
+        <p style="line-height: 1.5em; font-size:larger" ;>
+            Pro prodejce poskytujeme speciální slevy z katalogových cen. Objednávky lze realizovat přímo v našem e-shopu.
+            V případě zájmu o velkoobchodní spolupráci prosím vyplňte formulář níže.
+            následně Vám bude přidělen status „velkoobchodního zákazníka“ a budou Vám zaslány veškeré potřebné informace ohledně spolupráce.
+
+
+
+            @if (!Model.IsLoggedIn)
+            {
+
+
+                <hr />
+                <br />
+                <span>
+                    Pro zobrazení formuláře se nejprve <a href="/register?returnUrl=%2FregisterB2B" style="color:blue; text-decoration:underline;">zaregistrujte</a>
+                    nebo <a href="/login?returnUrl=%2FregisterB2B" style="color:blue; text-decoration:underline;">přihlašte</a>.
+                </span>
+
+            }
+            else
+            {
+                <div class="page-body">
+                    <form asp-route="RegisterB2B" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]" method="post" autocomplete="off">
+                        <div asp-validation-summary="ModelOnly" class="message-error"></div>
+                        <div class="fieldset">
+                            <div class="title">
+                                <strong>@T("Account.YourPersonalDetails")</strong>
+                            </div>
+                            <div class="form-fields">
+                                <div class="inputs">
+                                    <label asp-for="Web" asp-postfix=":"></label>
+                                    <input asp-for="Web" />
+                                    <nop-required />
+                                    <span asp-validation-for="Web"></span>
+                                </div>
+                                <div class="inputs">
+                                    <label asp-for="Description" asp-postfix=":"></label>
+                                    <input asp-for="Description" />
+                                    <nop-required />
+                                    <span asp-validation-for="Description"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="buttons">
+                            <input type="submit" id="register-button" class="button-1 register-next-step-button" value="@T("Account.RegisterB2B.Button")" name="register-button" />
+                        </div>
+                    </form>
+                </div>
+            }
+        </p>
+    </div>
+</div>

@@ -1,0 +1,308 @@
+﻿@model ProductDetailsModel
+@using Microsoft.AspNetCore.Localization
+@using Nop.Core.Domain.Seo
+@using Nop.Core.Domain.Catalog
+@inject Nop.Core.IWebHelper webHelper
+@inject SeoSettings seoSettings
+@inject Nop.Web.Factories.IProductModelFactory productModelFactory
+@inject Nop.Services.Catalog.IProductService productService
+
+@{
+    Layout = "_ColumnsOne";
+
+    //title
+    Html.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
+    //meta
+    Html.AddMetaDescriptionParts(Model.MetaDescription);
+    Html.AddMetaKeywordParts(Model.MetaKeywords);
+    //page class
+    Html.AppendPageCssClassParts("html-product-details-page");
+
+    //canonical URL
+    if (seoSettings.CanonicalUrlsEnabled)
+    {
+        var productUrl = Url.RouteUrl("Product", new { SeName = Model.SeName }, webHelper.CurrentRequestProtocol).ToLowerInvariant();
+        Html.AddCanonicalUrlParts(productUrl, seoSettings.QueryStringInCanonicalUrlsEnabled);
+    }
+
+    //open graph META tags
+    if (seoSettings.OpenGraphMetaTags)
+    {
+        Html.AddHeadCustomParts("<meta property=\"og:type\" content=\"product\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:description\" content=\"" + Html.Encode(Nop.Core.Html.HtmlHelper.StripTags(Model.MetaDescription)) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:image:url\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:url\" content=\"" + webHelper.GetThisPageUrl(false) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"og:site_name\" content=\"" + Html.Encode(Model.CurrentStoreName) + "\" />");
+    }
+
+    //Twitter META tags
+    if (seoSettings.TwitterMetaTags)
+    {
+        Html.AddHeadCustomParts("<meta property=\"twitter:card\" content=\"summary\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:site\" content=\"" + Html.Encode(Model.CurrentStoreName) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:description\" content=\"" + Html.Encode(Nop.Core.Html.HtmlHelper.StripTags(Model.MetaDescription)) + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        Html.AddHeadCustomParts("<meta property=\"twitter:url\" content=\"" + webHelper.GetThisPageUrl(false) + "\" />");
+    }
+}
+<!--product breadcrumb-->
+@section Breadcrumb
+    {
+    @await Html.PartialAsync("_ProductBreadcrumb", Model.Breadcrumb)
+}
+@await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsAfterBreadcrumb, additionalData = Model })
+
+<div class="page product-details-page">
+    <div class="page-body">
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsTop, additionalData = Model })
+        <form asp-route="Product" asp-route-sename="@Model.SeName" method="post" id="product-details-form">
+            @if (seoSettings.MicrodataEnabled)
+            {
+                @await Html.PartialAsync("_Microdata", Model)
+            }
+            <div data-productid="@Model.Id">
+                <div class="product-essential">
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsEssentialTop, additionalData = Model })
+                    <!--product pictures-->
+                    @await Html.PartialAsync("_ProductDetailsPictures", Model)
+                    <div class="overview">
+                        @await Html.PartialAsync("_Discontinued", Model)
+                        <div class="product-name">
+                            <h1>
+                                @Model.Name
+                            </h1>
+                        </div>
+                        <div>
+                            @if(Model.Pictograms != null)
+                            {
+                                @foreach (var pictogram in Model.Pictograms)
+                                {
+                                    var imgName = string.Concat("p", pictogram, ".png");
+                                    <img src="~/Themes/Cookoncept/Content/images/pictograms/@imgName" style="vertical-align:top;" />
+                                }
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.FullDescription))
+                        {
+                            <div class="short-description">
+                                @Html.Raw(Model.FullDescription)
+                            </div>
+                        }
+                        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsOverviewTop, additionalData = Model })
+                        <!--product reviews-->
+                        @await Html.PartialAsync("_ProductReviewOverview", Model.ProductReviewOverview)
+                        <!--product manufacturers-->
+                        @await Html.PartialAsync("_ProductManufacturers", Model.ProductManufacturers)
+                        <!--compare, email a friend-->
+                        <div class="overview-buttons">
+                            @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsInsideOverviewButtonsBefore, additionalData = Model })
+                            @await Html.PartialAsync("_CompareProductsButton", Model)
+                            @await Html.PartialAsync("_ProductEmailAFriendButton", Model)
+                            @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsInsideOverviewButtonsAfter, additionalData = Model })
+                        </div>
+                        @await Html.PartialAsync("_ShareButton", Model)
+                        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsOverviewBottom, additionalData = Model })
+                    </div>
+                    @*
+                        @if (!string.IsNullOrEmpty(Model.FullDescription))
+                        {
+                            <div class="full-description">
+                                @Html.Raw(Model.FullDescription)
+                            </div>
+                        }
+                    *@
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsEssentialBottom, additionalData = Model })
+                </div>
+                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsBeforeCollateral, additionalData = Model })
+                <div class="product-collateral">
+
+                    <!--associated products-->
+
+                    <div class="title">
+                        <strong>@T("Products.Specs.Variants")</strong>
+                    </div>
+                    <div class="table-wrapper">
+                        @if (Model.AssociatedProducts.Count > 0)
+                        {
+                            string[] skipAtts = new string[] { "PICTOGRAMS", "Dodavatelské číslo", "MJ", "Počet KS" };
+
+                            <div id="no-more-tables">
+
+                                <table class="data-table">
+                                    @{
+                                        int cnt = 0;
+                                        int attributesCount = 0;
+                                    }
+                                    @foreach (var variant in Model.AssociatedProducts)
+                                    {
+
+                                        var product = productService.GetProductById(variant.Id);
+                                        variant.ProductSpecifications = productModelFactory.PrepareProductSpecificationModel(product);
+
+                                        var attsWoSkipped = variant.ProductSpecifications.Where(v => !skipAtts.Contains(v.SpecificationAttributeName)).ToList();
+
+                                        if (cnt == 0)
+                                        {
+                                            attributesCount = attsWoSkipped.Count;
+
+                                            <thead>
+                                                <tr>
+                                                    <th>@T("Products.Specs.Sku-SuppliersNo")</th>
+
+
+                                                    @foreach (var spec in attsWoSkipped)
+                                                    {
+                                                <th>
+                                                    <!--@T(string.Concat("Products.Specs.", @spec.SpecificationAttributeName))-->
+                                                    @Html.Raw(@spec.SpecificationAttributeName)
+                                                </th>
+                                                    }
+
+                                                <th>@T("Products.Specs.Availability")</th>
+                                                <th>@T("Products.Specs.Packaging")</th>
+                                                <th>@T("Products.Specs.PricePerPieceWoVAT")</th>
+                                                <th>@T("Products.Specs.Purchase")</th>
+                                                </tr>
+
+                                            </thead>
+                                        }
+
+
+
+                                        <tr>
+                                            <td data-title="@T("Products.Specs.Sku-SuppliersNo")">
+                                                @variant.Sku
+                                                <br />
+                                                @variant.ManufacturerPartNumber
+                                            </td>
+
+
+                                            @for (var i = 0; i < attributesCount; i++)
+                                            {
+
+                                                @if (i < attsWoSkipped.Count)
+                                                {
+                                                    var item = attsWoSkipped[i];
+
+
+                                                    <td data-title="@T(string.Concat("Products.Specs.", @item.SpecificationAttributeName))" class="spec-value">
+                                                        @if (!string.IsNullOrEmpty(item.ColorSquaresRgb) && (item.AttributeTypeId == (int)SpecificationAttributeType.Option))
+                                                        {
+                                                            <div class="attribute-squares color-squares">
+                                                                <span class="attribute-square-container" title="@Html.Raw(item.ValueRaw)">
+                                                                    <span class="attribute-square" style="background-color: @(item.ColorSquaresRgb);">&nbsp;</span>
+                                                                </span>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+
+                                                            @Html.Raw(item.ValueRaw)
+                                                        }
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td>X</td>
+                                                }
+                                            }
+
+                                            <td data-title="@T("Products.Specs.Availability")">
+                                                @if (variant.StockQuantity > 0)
+                                                {
+                                                <span>@T("Products.Specs.InStock")</span>
+                                                }
+                                                else
+                                                {
+                                            <span>@T("Products.Specs.7to10days")</span>
+                                                }
+
+                                            </td>
+
+                                            <td data-title="@T("Products.Specs.Packaging")">
+                                                @*
+                                                    @if (variant.DefaultUnit.ToLower() != "ks")
+                                                    {
+                                                        @Html.Raw(variant.DefaultUnit)
+                                                        <br />
+                                                    }
+                                                *@
+                                                @string.Format("{0:0} {1}", variant.PiecesPerDefaultUnit, @T("Products.Specs.PCE"))
+                                            </td>
+
+
+
+                                            <td data-title="@T("Products.Specs.PricePerPieceWoVAT")">
+
+                                                <!--price & add to cart-->
+                                                <!--
+    @{
+        var dataDictPrice = new ViewDataDictionary(ViewData);
+        dataDictPrice.TemplateInfo.HtmlFieldPrefix = $"price_{variant.Id}";
+        @await Html.PartialAsync("_ProductPrice", variant.ProductPrice, dataDictPrice)
+    }
+    -->
+                                                @if (variant.ProductPrice.CallForPrice)
+                                                {
+                                                    @T("Products.Specs.CallForPrice")
+                                                }
+                                                else
+                                                {
+                                                    if (variant.ProductPrice.OldPriceValue > 0)
+                                                    {
+                                                        <div class="old-product-price">
+                                                            <span>
+                                                                @Html.Raw(variant.ProductPrice.OldPricePerPiece)
+                                                            </span>
+                                                        </div>
+                                                    }
+
+                                                    <div class="product-price">
+                                                        <span>
+                                                            @Html.Raw(variant.ProductPrice.PricePerPiece)
+                                                        </span>
+                                                    </div>
+                                                }
+                                            </td>
+
+
+
+                                            <td data-title="@T("Products.Specs.Purchase")">
+                                                <span class="variant-overview">
+
+                                                    @if (!variant.ProductPrice.CallForPrice)
+                                                    {
+                                                        <!--price breaks-->
+                                                        @await Html.PartialAsync("_ProductTierPrices", variant.TierPrices)
+
+                                                        var dataDictAddToCart = new ViewDataDictionary(ViewData);
+                                                        dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = $"addtocart_{variant.Id}";
+                                                        @await Html.PartialAsync("_AddToCart", variant.AddToCart, dataDictAddToCart)
+                                                    }
+                                                </span>
+                                            </td>
+                                        </tr>
+
+
+
+                                        cnt++;
+                                    }
+                                </table>
+
+                            </div>
+                        }
+                    </div>
+
+
+                </div>
+                                            @*we do not display "also purchased" for grouped products
+    @await Component.InvokeAsync("ProductsAlsoPurchased", new { productId = Model.Id })*@
+@await Component.InvokeAsync("RelatedProducts", new { productId = Model.Id })
+</div>
+        </form>
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsBottom, additionalData = Model })
+    </div>
+</div>

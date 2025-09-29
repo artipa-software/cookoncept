@@ -1,0 +1,45 @@
+﻿@model ProductOverviewModel
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Tax
+@inject CatalogSettings catalogSettings
+@inject IWorkContext workContext
+
+<div class="mm-column-inner">
+    <div style="margin:3px; min-height:90px;vertical-align:central;">
+        <a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })" title="@Model.DefaultPictureModel.Title">
+            <img alt="@Model.DefaultPictureModel.AlternateText" src="@Model.DefaultPictureModel.ImageUrl" title="@Model.DefaultPictureModel.Title" width="110" style="max-height:90px" />
+        </a>
+    </div>
+    <h3 style="font-weight:bold;color:#94BB1E;">
+        <a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })">@Model.Name</a>
+    </h3>
+    <div stype>
+        @Model.Sku
+    </div>
+
+    <div class="prices" style="padding-top:15px;">
+        @if (!string.IsNullOrEmpty(Model.ProductPrice.OldPrice))
+        {
+            <span class="price old-price">@Model.ProductPrice.OldPrice</span>
+        }
+        <span class="price actual-price">@Model.ProductPrice.Price</span>
+        @if (Model.ProductPrice.DisplayTaxShippingInfo)
+        {
+            var inclTax = workContext.TaxDisplayType == TaxDisplayType.IncludingTax;
+            //tax info is already included in the price (incl/excl tax). that's why we display only shipping info here
+            //of course, you can modify appropriate locales to include VAT info there
+            <span class="tax-shipping-info">
+                @T(inclTax ? "Products.Price.TaxShipping.InclTax" : "Products.Price.TaxShipping.ExclTax", Url.RouteUrl("Topic", new { SeName = Html.GetTopicSeName("shippinginfo") }))
+            </span>
+        }
+        @if (!string.IsNullOrEmpty(Model.ProductPrice.BasePricePAngV))
+        {
+            <div class="base-price-pangv">
+                @Model.ProductPrice.BasePricePAngV
+            </div>
+        }
+    </div>
+</div>
+

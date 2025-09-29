@@ -1,0 +1,36 @@
+﻿<li>
+    <a href="@Url.RouteUrl("Category", new { SeName = Model.Category.SeName })">
+        <!--
+        @if (@Model.Category.CustomProperties.ContainsKey("img") && @Model.Level == 0)
+        {
+            <img src="@Model.Category.CustomProperties["img"]" style="vertical-align:middle; width:30px" />
+        }
+        -->
+        @Model.Category.Name
+    </a>
+    @{
+        //subcategories
+        var subCategories = Model.Category.SubCategories;
+        var levelClass = "";
+        if (Model.Level == 0)
+        {
+            levelClass = "first-level";
+        }
+        if (subCategories.Count > 0)
+        {
+            <div class="sublist-toggle"></div>
+            <ul class="sublist @levelClass">
+                @foreach (var subCategory in subCategories)
+                {
+                    var categoryLineModel = new TopMenuModel.CategoryLineModel
+                    {
+                        Category = subCategory,
+                        Level = Model.Level + 1,
+                        ResponsiveMobileMenu = Model.ResponsiveMobileMenu
+                    };
+                    @await Html.PartialAsync("_CategoryLine.TopMenuResponsive", categoryLineModel)
+                }
+            </ul>
+        }
+    }
+</li>

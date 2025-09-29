@@ -1,0 +1,11 @@
+﻿{
+  "Group": "ImportExport",
+  "FriendlyName": "Import catalog from IS Premier, export orders to IS Premier",
+  "SystemName": "ImportExport.ISPremier",
+  "Version": "1.00",
+  "SupportedVersions": [ "4.30" ],
+  "Author": "jakub skrobak",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.ImportExport.ISPremier.dll",
+  "Description": "This plugin enables integration with IS Premier"
+}

@@ -1,0 +1,987 @@
+﻿@model CheckoutShippingAddressModel
+@using System.Text;
+@using Nop.Web.Models.Checkout;
+
+@{
+
+	Html.AddCssFileParts("~/Plugins/Pickup.Zasilkovna/Content/select2.min.css");
+	//Html.AddScriptParts("~/Plugins/Pickup.Zasilkovna/Content/select2.min.js");
+
+}
+
+<style>
+	.select2-container {
+		box-sizing: border-box;
+		display: inline-block;
+		margin: 0;
+		position: relative;
+		vertical-align: middle
+	}
+
+		.select2-container .select2-selection--single {
+			box-sizing: border-box;
+			cursor: pointer;
+			display: block;
+			height: 28px;
+			user-select: none;
+			-webkit-user-select: none
+		}
+
+			.select2-container .select2-selection--single .select2-selection__rendered {
+				display: block;
+				padding-left: 8px;
+				padding-right: 20px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap
+			}
+
+			.select2-container .select2-selection--single .select2-selection__clear {
+				position: relative
+			}
+
+		.select2-container[dir="rtl"] .select2-selection--single .select2-selection__rendered {
+			padding-right: 8px;
+			padding-left: 20px
+		}
+
+		.select2-container .select2-selection--multiple {
+			box-sizing: border-box;
+			cursor: pointer;
+			display: block;
+			min-height: 32px;
+			user-select: none;
+			-webkit-user-select: none
+		}
+
+			.select2-container .select2-selection--multiple .select2-selection__rendered {
+				display: inline-block;
+				overflow: hidden;
+				padding-left: 8px;
+				text-overflow: ellipsis;
+				white-space: nowrap
+			}
+
+		.select2-container .select2-search--inline {
+			float: left
+		}
+
+			.select2-container .select2-search--inline .select2-search__field {
+				box-sizing: border-box;
+				border: none;
+				font-size: 100%;
+				margin-top: 5px;
+				padding: 0
+			}
+
+				.select2-container .select2-search--inline .select2-search__field::-webkit-search-cancel-button {
+					-webkit-appearance: none
+				}
+
+	.select2-dropdown {
+		background-color: white;
+		border: 1px solid #aaa;
+		border-radius: 4px;
+		box-sizing: border-box;
+		display: block;
+		position: absolute;
+		left: -100000px;
+		width: 100%;
+		z-index: 1051
+	}
+
+	.select2-results {
+		display: block
+	}
+
+	.select2-results__options {
+		list-style: none;
+		margin: 0;
+		padding: 0
+	}
+
+	.select2-results__option {
+		padding: 6px;
+		user-select: none;
+		-webkit-user-select: none
+	}
+
+		.select2-results__option[aria-selected] {
+			cursor: pointer
+		}
+
+	.select2-container--open .select2-dropdown {
+		left: 0
+	}
+
+	.select2-container--open .select2-dropdown--above {
+		border-bottom: none;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0
+	}
+
+	.select2-container--open .select2-dropdown--below {
+		border-top: none;
+		border-top-left-radius: 0;
+		border-top-right-radius: 0
+	}
+
+	.select2-search--dropdown {
+		display: block;
+		padding: 4px
+	}
+
+		.select2-search--dropdown .select2-search__field {
+			padding: 4px;
+			width: 100%;
+			box-sizing: border-box
+		}
+
+			.select2-search--dropdown .select2-search__field::-webkit-search-cancel-button {
+				-webkit-appearance: none
+			}
+
+		.select2-search--dropdown.select2-search--hide {
+			display: none
+		}
+
+	.select2-close-mask {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		display: block;
+		position: fixed;
+		left: 0;
+		top: 0;
+		min-height: 100%;
+		min-width: 100%;
+		height: auto;
+		width: auto;
+		opacity: 0;
+		z-index: 99;
+		background-color: #fff;
+		filter: alpha(opacity=0)
+	}
+
+	.select2-hidden-accessible {
+		border: 0 !important;
+		clip: rect(0 0 0 0) !important;
+		height: 1px !important;
+		margin: -1px !important;
+		overflow: hidden !important;
+		padding: 0 !important;
+		position: absolute !important;
+		width: 1px !important
+	}
+
+	.select2-container--default .select2-selection--single {
+		background-color: #fff;
+		border: 1px solid #aaa;
+		border-radius: 4px
+	}
+
+		.select2-container--default .select2-selection--single .select2-selection__rendered {
+			color: #444;
+			line-height: 28px
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__clear {
+			cursor: pointer;
+			float: right;
+			font-weight: bold
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__placeholder {
+			color: #999
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__arrow {
+			height: 26px;
+			position: absolute;
+			top: 1px;
+			right: 1px;
+			width: 20px
+		}
+
+			.select2-container--default .select2-selection--single .select2-selection__arrow b {
+				border-color: #888 transparent transparent transparent;
+				border-style: solid;
+				border-width: 5px 4px 0 4px;
+				height: 0;
+				left: 50%;
+				margin-left: -4px;
+				margin-top: -2px;
+				position: absolute;
+				top: 50%;
+				width: 0
+			}
+
+	.select2-container--default[dir="rtl"] .select2-selection--single .select2-selection__clear {
+		float: left
+	}
+
+	.select2-container--default[dir="rtl"] .select2-selection--single .select2-selection__arrow {
+		left: 1px;
+		right: auto
+	}
+
+	.select2-container--default.select2-container--disabled .select2-selection--single {
+		background-color: #eee;
+		cursor: default
+	}
+
+		.select2-container--default.select2-container--disabled .select2-selection--single .select2-selection__clear {
+			display: none
+		}
+
+	.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+		border-color: transparent transparent #888 transparent;
+		border-width: 0 4px 5px 4px
+	}
+
+	.select2-container--default .select2-selection--multiple {
+		background-color: white;
+		border: 1px solid #aaa;
+		border-radius: 4px;
+		cursor: text
+	}
+
+		.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+			box-sizing: border-box;
+			list-style: none;
+			margin: 0;
+			padding: 0 5px;
+			width: 100%
+		}
+
+			.select2-container--default .select2-selection--multiple .select2-selection__rendered li {
+				list-style: none
+			}
+
+		.select2-container--default .select2-selection--multiple .select2-selection__placeholder {
+			color: #999;
+			margin-top: 5px;
+			float: left
+		}
+
+		.select2-container--default .select2-selection--multiple .select2-selection__clear {
+			cursor: pointer;
+			float: right;
+			font-weight: bold;
+			margin-top: 5px;
+			margin-right: 10px
+		}
+
+		.select2-container--default .select2-selection--multiple .select2-selection__choice {
+			background-color: #e4e4e4;
+			border: 1px solid #aaa;
+			border-radius: 4px;
+			cursor: default;
+			float: left;
+			margin-right: 5px;
+			margin-top: 5px;
+			padding: 0 5px
+		}
+
+		.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+			color: #999;
+			cursor: pointer;
+			display: inline-block;
+			font-weight: bold;
+			margin-right: 2px
+		}
+
+			.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+				color: #333
+			}
+
+	.select2-container--default[dir="rtl"] .select2-selection--multiple .select2-selection__choice, .select2-container--default[dir="rtl"] .select2-selection--multiple .select2-selection__placeholder, .select2-container--default[dir="rtl"] .select2-selection--multiple .select2-search--inline {
+		float: right
+	}
+
+	.select2-container--default[dir="rtl"] .select2-selection--multiple .select2-selection__choice {
+		margin-left: 5px;
+		margin-right: auto
+	}
+
+	.select2-container--default[dir="rtl"] .select2-selection--multiple .select2-selection__choice__remove {
+		margin-left: 2px;
+		margin-right: auto
+	}
+
+	.select2-container--default.select2-container--focus .select2-selection--multiple {
+		border: solid black 1px;
+		outline: 0
+	}
+
+	.select2-container--default.select2-container--disabled .select2-selection--multiple {
+		background-color: #eee;
+		cursor: default
+	}
+
+	.select2-container--default.select2-container--disabled .select2-selection__choice__remove {
+		display: none
+	}
+
+	.select2-container--default.select2-container--open.select2-container--above .select2-selection--single, .select2-container--default.select2-container--open.select2-container--above .select2-selection--multiple {
+		border-top-left-radius: 0;
+		border-top-right-radius: 0
+	}
+
+	.select2-container--default.select2-container--open.select2-container--below .select2-selection--single, .select2-container--default.select2-container--open.select2-container--below .select2-selection--multiple {
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0
+	}
+
+	.select2-container--default .select2-search--dropdown .select2-search__field {
+		border: 1px solid #aaa
+	}
+
+	.select2-container--default .select2-search--inline .select2-search__field {
+		background: transparent;
+		border: none;
+		outline: 0;
+		box-shadow: none;
+		-webkit-appearance: textfield
+	}
+
+	.select2-container--default .select2-results > .select2-results__options {
+		max-height: 200px;
+		overflow-y: auto
+	}
+
+	.select2-container--default .select2-results__option[role=group] {
+		padding: 0
+	}
+
+	.select2-container--default .select2-results__option[aria-disabled=true] {
+		color: #999
+	}
+
+	.select2-container--default .select2-results__option[aria-selected=true] {
+		background-color: #ddd
+	}
+
+	.select2-container--default .select2-results__option .select2-results__option {
+		padding-left: 1em
+	}
+
+		.select2-container--default .select2-results__option .select2-results__option .select2-results__group {
+			padding-left: 0
+		}
+
+		.select2-container--default .select2-results__option .select2-results__option .select2-results__option {
+			margin-left: -1em;
+			padding-left: 2em
+		}
+
+			.select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option {
+				margin-left: -2em;
+				padding-left: 3em
+			}
+
+				.select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {
+					margin-left: -3em;
+					padding-left: 4em
+				}
+
+					.select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {
+						margin-left: -4em;
+						padding-left: 5em
+					}
+
+						.select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {
+							margin-left: -5em;
+							padding-left: 6em
+						}
+
+	.select2-container--default .select2-results__option--highlighted[aria-selected] {
+		background-color: #5897fb;
+		color: white
+	}
+
+	.select2-container--default .select2-results__group {
+		cursor: default;
+		display: block;
+		padding: 6px
+	}
+
+	.select2-container--classic .select2-selection--single {
+		background-color: #f7f7f7;
+		border: 1px solid #aaa;
+		border-radius: 4px;
+		outline: 0;
+		background-image: -webkit-linear-gradient(top, #fff 50%, #eee 100%);
+		background-image: -o-linear-gradient(top, #fff 50%, #eee 100%);
+		background-image: linear-gradient(to bottom, #fff 50%, #eee 100%);
+		background-repeat: repeat-x;
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE', GradientType=0)
+	}
+
+		.select2-container--classic .select2-selection--single:focus {
+			border: 1px solid #5897fb
+		}
+
+		.select2-container--classic .select2-selection--single .select2-selection__rendered {
+			color: #444;
+			line-height: 28px
+		}
+
+		.select2-container--classic .select2-selection--single .select2-selection__clear {
+			cursor: pointer;
+			float: right;
+			font-weight: bold;
+			margin-right: 10px
+		}
+
+		.select2-container--classic .select2-selection--single .select2-selection__placeholder {
+			color: #999
+		}
+
+		.select2-container--classic .select2-selection--single .select2-selection__arrow {
+			background-color: #ddd;
+			border: none;
+			border-left: 1px solid #aaa;
+			border-top-right-radius: 4px;
+			border-bottom-right-radius: 4px;
+			height: 26px;
+			position: absolute;
+			top: 1px;
+			right: 1px;
+			width: 20px;
+			background-image: -webkit-linear-gradient(top, #eee 50%, #ccc 100%);
+			background-image: -o-linear-gradient(top, #eee 50%, #ccc 100%);
+			background-image: linear-gradient(to bottom, #eee 50%, #ccc 100%);
+			background-repeat: repeat-x;
+			filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFEEEEEE', endColorstr='#FFCCCCCC', GradientType=0)
+		}
+
+			.select2-container--classic .select2-selection--single .select2-selection__arrow b {
+				border-color: #888 transparent transparent transparent;
+				border-style: solid;
+				border-width: 5px 4px 0 4px;
+				height: 0;
+				left: 50%;
+				margin-left: -4px;
+				margin-top: -2px;
+				position: absolute;
+				top: 50%;
+				width: 0
+			}
+
+	.select2-container--classic[dir="rtl"] .select2-selection--single .select2-selection__clear {
+		float: left
+	}
+
+	.select2-container--classic[dir="rtl"] .select2-selection--single .select2-selection__arrow {
+		border: none;
+		border-right: 1px solid #aaa;
+		border-radius: 0;
+		border-top-left-radius: 4px;
+		border-bottom-left-radius: 4px;
+		left: 1px;
+		right: auto
+	}
+
+	.select2-container--classic.select2-container--open .select2-selection--single {
+		border: 1px solid #5897fb
+	}
+
+		.select2-container--classic.select2-container--open .select2-selection--single .select2-selection__arrow {
+			background: transparent;
+			border: none
+		}
+
+			.select2-container--classic.select2-container--open .select2-selection--single .select2-selection__arrow b {
+				border-color: transparent transparent #888 transparent;
+				border-width: 0 4px 5px 4px
+			}
+
+	.select2-container--classic.select2-container--open.select2-container--above .select2-selection--single {
+		border-top: none;
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+		background-image: -webkit-linear-gradient(top, #fff 0%, #eee 50%);
+		background-image: -o-linear-gradient(top, #fff 0%, #eee 50%);
+		background-image: linear-gradient(to bottom, #fff 0%, #eee 50%);
+		background-repeat: repeat-x;
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE', GradientType=0)
+	}
+
+	.select2-container--classic.select2-container--open.select2-container--below .select2-selection--single {
+		border-bottom: none;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+		background-image: -webkit-linear-gradient(top, #eee 50%, #fff 100%);
+		background-image: -o-linear-gradient(top, #eee 50%, #fff 100%);
+		background-image: linear-gradient(to bottom, #eee 50%, #fff 100%);
+		background-repeat: repeat-x;
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFEEEEEE', endColorstr='#FFFFFFFF', GradientType=0)
+	}
+
+	.select2-container--classic .select2-selection--multiple {
+		background-color: white;
+		border: 1px solid #aaa;
+		border-radius: 4px;
+		cursor: text;
+		outline: 0
+	}
+
+		.select2-container--classic .select2-selection--multiple:focus {
+			border: 1px solid #5897fb
+		}
+
+		.select2-container--classic .select2-selection--multiple .select2-selection__rendered {
+			list-style: none;
+			margin: 0;
+			padding: 0 5px
+		}
+
+		.select2-container--classic .select2-selection--multiple .select2-selection__clear {
+			display: none
+		}
+
+		.select2-container--classic .select2-selection--multiple .select2-selection__choice {
+			background-color: #e4e4e4;
+			border: 1px solid #aaa;
+			border-radius: 4px;
+			cursor: default;
+			float: left;
+			margin-right: 5px;
+			margin-top: 5px;
+			padding: 0 5px
+		}
+
+		.select2-container--classic .select2-selection--multiple .select2-selection__choice__remove {
+			color: #888;
+			cursor: pointer;
+			display: inline-block;
+			font-weight: bold;
+			margin-right: 2px
+		}
+
+			.select2-container--classic .select2-selection--multiple .select2-selection__choice__remove:hover {
+				color: #555
+			}
+
+	.select2-container--classic[dir="rtl"] .select2-selection--multiple .select2-selection__choice {
+		float: right
+	}
+
+	.select2-container--classic[dir="rtl"] .select2-selection--multiple .select2-selection__choice {
+		margin-left: 5px;
+		margin-right: auto
+	}
+
+	.select2-container--classic[dir="rtl"] .select2-selection--multiple .select2-selection__choice__remove {
+		margin-left: 2px;
+		margin-right: auto
+	}
+
+	.select2-container--classic.select2-container--open .select2-selection--multiple {
+		border: 1px solid #5897fb
+	}
+
+	.select2-container--classic.select2-container--open.select2-container--above .select2-selection--multiple {
+		border-top: none;
+		border-top-left-radius: 0;
+		border-top-right-radius: 0
+	}
+
+	.select2-container--classic.select2-container--open.select2-container--below .select2-selection--multiple {
+		border-bottom: none;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0
+	}
+
+	.select2-container--classic .select2-search--dropdown .select2-search__field {
+		border: 1px solid #aaa;
+		outline: 0
+	}
+
+	.select2-container--classic .select2-search--inline .select2-search__field {
+		outline: 0;
+		box-shadow: none
+	}
+
+	.select2-container--classic .select2-dropdown {
+		background-color: #fff;
+		border: 1px solid transparent
+	}
+
+	.select2-container--classic .select2-dropdown--above {
+		border-bottom: none
+	}
+
+	.select2-container--classic .select2-dropdown--below {
+		border-top: none
+	}
+
+	.select2-container--classic .select2-results > .select2-results__options {
+		max-height: 200px;
+		overflow-y: auto
+	}
+
+	.select2-container--classic .select2-results__option[role=group] {
+		padding: 0
+	}
+
+	.select2-container--classic .select2-results__option[aria-disabled=true] {
+		color: grey
+	}
+
+	.select2-container--classic .select2-results__option--highlighted[aria-selected] {
+		background-color: #3875d7;
+		color: #fff
+	}
+
+	.select2-container--classic .select2-results__group {
+		cursor: default;
+		display: block;
+		padding: 6px
+	}
+
+	.select2-container--classic.select2-container--open .select2-dropdown {
+		border-color: #5897fb
+	}
+
+	@@media screen and (min-width: 480px) {
+		.select2-container {
+			width: 400px;
+		}
+	}
+
+	@@media screen and (min-width: 1000px) {
+		.select2-container {
+			min-width: 800px;
+		}
+	}
+
+
+
+</style>
+
+<script src="~/Plugins/Pickup.Zasilkovna/Content/markerclusterer.js"></script>
+
+<div class="checkout-data">
+	@if (Model.AllowPickUpInStore && !Model.PickUpInStoreOnly && Model.PickupPoints.Any())
+	{
+		<div class="section pickup-in-store">
+			<p class="selector">
+				@Html.CheckBoxFor(x => x.PickUpInStore, new { @onclick = "Shipping.togglePickUpInStore(this)" })
+				<label for="@Html.FieldIdFor(model => model.PickUpInStore)">
+					@T("Checkout.PickupPoints").Text
+				</label>
+			</p>
+			<p class="description">
+				<i>@T("Checkout.PickupPoints.Description")</i>
+			</p>
+			<script type="text/javascript">
+                $(document).ready(function () {
+                    Shipping.togglePickUpInStore($('#@Html.FieldIdFor(model => model.PickUpInStore)'));
+                });
+			</script>
+		</div>
+	}
+	@if (Model.AllowPickUpInStore)
+	{
+		<div class="section pickup-points" id="pickup-points-form">
+			@if (Model.PickupPoints.Any())
+			{
+				if (Model.PickUpInStoreOnly)
+				{
+					@Html.HiddenFor(x => x.PickUpInStore)
+				}
+				<div class="select-pickup-points">
+					@if (Model.PickupPoints.Count == 1)
+					{
+						var point = Model.PickupPoints.First();
+						@Html.Hidden("pickup-points-id", string.Format("{0}___{1}", point.Id, point.ProviderSystemName))
+						<div class="single-pickup-point">
+							<ul>
+								<li class="single-pickup-point name">@point.Name</li>
+								<li class="single-pickup-point address">@(string.Format("{0} {1} {2} {3} ", point.Address, point.City, point.StateName, point.CountryName))</li>
+								@if (!string.IsNullOrEmpty(point.PickupFee))
+								{
+									<li class="single-pickup-point fee">@point.PickupFee</li>
+								}
+							</ul>
+						</div>
+					}
+					else
+					{
+						<label for="pickup-points-select">@T("Checkout.PickupPoints.SelectPickupPoint")</label>
+						<select name="pickup-points-id" id="pickup-points-select" class="address-select" title="">
+							@foreach (var point in Model.PickupPoints)
+							{
+								var addressLine = new StringBuilder();
+								addressLine.Append(point.Name);
+								if (!string.IsNullOrEmpty(point.Address))
+								{
+									addressLine.AppendFormat(", {0}", point.Address);
+								}
+								if (!string.IsNullOrEmpty(point.City))
+								{
+									addressLine.AppendFormat(", {0}", point.City);
+								}
+								if (!string.IsNullOrEmpty(point.StateName))
+								{
+									addressLine.AppendFormat(", {0}", point.StateName);
+								}
+								if (!string.IsNullOrEmpty(point.CountryName))
+								{
+									addressLine.AppendFormat(", {0}", point.CountryName);
+								}
+
+								if (!string.IsNullOrEmpty(point.ZipPostalCode))
+								{
+									addressLine.AppendFormat(", {0}", point.ZipPostalCode);
+								}
+
+								if (!string.IsNullOrEmpty(point.PickupFee))
+								{
+									addressLine.AppendFormat(", {0}", point.PickupFee);
+								}
+								<option value="@(string.Format("{0}___{1}", point.Id, point.ProviderSystemName))">@(addressLine)</option>
+							}
+						</select>
+					}
+				</div>
+				if (Model.DisplayPickupPointsOnMap)
+				{
+					var src = string.Format("https://maps.googleapis.com/maps/api/js{0}", string.IsNullOrEmpty(Model.GoogleMapsApiKey) ? string.Empty : string.Format("?key={0}", Model.GoogleMapsApiKey));
+					var select2 = "https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.4/js/select2.min.js";
+					
+					<div class="pickup-points-map" id="map">
+						<script type="text/javascript">
+							var markers = new Map();
+							var googleMap = null;
+							$(document).ready(function () {
+
+								
+
+								$.getScript("@select2", function (data, textStatus, jqxhr)
+								{ $('.address-select').select2(); });
+
+
+
+                        $.getScript("@src", function( data, textStatus, jqxhr ) {
+							google.maps.visualRefresh = true;
+							googleMap = new google.maps.Map(document.getElementById("map"), {
+										zoom: 15,
+										mapTypeId: google.maps.MapTypeId.ROADMAP
+									});
+							var geocoder = new google.maps.Geocoder();
+							var infowindow = new google.maps.InfoWindow();
+							@for (var i = 0; i < Model.PickupPoints.Count; i++)
+                                    {
+								var point = Model.PickupPoints[i];
+								var value = string.Format("{0}___{1}", point.Id, point.ProviderSystemName);
+								var pickupPointInfo = Html.Raw(string.Format(@"<div class='pickup-point-info'><ul><li><strong>{0}</strong></li><li>{1}</li><li>{2}</li></ul></div>",
+									point.Name, point.OpeningHours, point.PickupFee));
+								if (point.Latitude != null && point.Longitude != null)
+								{
+
+											<text>
+												(function ()
+												{
+													var marker = new google.maps.Marker(
+														{
+														map: googleMap,
+                                                        title: "@point.Name",
+                                                        position: new google.maps.LatLng(@point.Latitude.ToString().Replace(",", "."), @point.Longitude.ToString().Replace(",", ".")),
+                                                        icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+														});
+
+														markers.set("@value", marker);
+
+														google.maps.event.addListener(marker, 'click', function ()
+														{
+															$('#pickup-points-select').val("@value")
+															infowindow.setContent("@pickupPointInfo");
+															infowindow.open(googleMap, marker);
+														});
+
+														@if (i == 0)
+														{
+														<text>googleMap.setCenter(marker.getPosition())</text>
+														}
+
+												}());
+                                            </text>
+                                        }
+                                        else
+                                        {
+                                            var address = string.Format("{0} {1} {2} {3}", point.Address, point.City, point.ZipPostalCode, point.CountryName);
+                                            <text>
+                                                geocoder.geocode({'address': "@address"}, function(results, status) {
+												if (status === google.maps.GeocoderStatus.OK) {
+														var marker = new google.maps.Marker({
+															map: googleMap,
+                                                            title: "@point.Name",
+                                                            position: results[0].geometry.location,
+                                                            icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+
+														});
+														markers.set("@value", marker);
+														google.maps.event.addListener(marker, 'click', function () {
+                                                            $('#pickup-points-select').val("@value")
+
+															infowindow.setContent("@pickupPointInfo");
+															infowindow.open(googleMap, marker);
+														
+														});
+
+														@if (i == 0)
+														{
+															<text>googleMap.setCenter(marker.getPosition())</text>
+
+														}
+													};
+                                                });
+                                            </text>
+                                        }
+                                    }
+
+
+
+							
+												var markerCluster = new MarkerClusterer(googleMap, markers, { imagePath: 'images/m' });
+
+
+                                    $('#pickup-points-select').change(function() {
+										new google.maps.event.trigger(markers.get(this.value), 'click');
+									
+
+										$.ajax
+											({
+												type: "GET",
+												url: "Plugins/ZasilkovnaBranch/Detail/?BranchId="+this.value,
+												success: function (json) {
+
+													var data = json;
+													$("#description-detail").html(data.desc + "<a target='_blank' href=\""+ data.url +"\">detail pobočky</a>");													
+													$("#description-thumb").html("<img src=\"" + data.thumb + "\" />");
+													$("#description-branch").show();
+												}
+											});
+
+										var latLng = markers.get(this.value).getPosition(); // returns LatLng object
+										googleMap.setCenter(latLng); // setCenter takes a LatLng object
+									});
+
+									$("#@Html.FieldIdFor(model => model.PickUpInStore)").change(function ()
+									{
+										if ($('#@Html.FieldIdFor(model => model.PickUpInStore)').is(':checked'))
+										{
+											var center = googleMap.getCenter();
+											google.maps.event.trigger(googleMap, 'resize');
+											googleMap.setCenter(center);
+											
+										}
+									
+									});
+
+
+									
+
+
+								})
+
+
+                            })
+						</script>
+					</div>
+				}
+			}
+
+
+			<div id="description-branch" style="display:none">
+				<div id="description-thumb" style="float: left;margin: 10px;"></div>
+
+				<div id="description-detail" style="margin-top: 14px;">
+
+				</div>
+		
+			</div>
+
+			<div class="message-error">
+				<ul>
+					@foreach (var warning in Model.Warnings)
+					{
+						<li>@warning</li>
+					}
+				</ul>
+			</div>
+		</div>
+	}
+	@if (!Model.PickUpInStoreOnly)
+	{
+		<div class="shipping-addresses" id="shipping-addresses-form">
+			@Html.Widget("op_checkout_shipping_address_top")
+			@if (Model.ExistingAddresses.Count > 0)
+			{
+				<div class="section select-shipping-address">
+					<label for="shipping-address-select">@T("Checkout.SelectShippingAddressOrEnterNewOne")</label>
+					<div>
+						<select name="shipping_address_id" id="shipping-address-select" class="address-select"
+								title="" onchange="Shipping.newAddress(!this.value)">
+							@foreach (var address in Model.ExistingAddresses)
+							{
+								var addressLine = "";
+								addressLine += address.FirstName;
+								addressLine += " " + address.LastName;
+								if (address.StreetAddressEnabled && !String.IsNullOrEmpty(address.Address1))
+								{
+									addressLine += ", " + address.Address1;
+								}
+								if (address.CityEnabled && !String.IsNullOrEmpty(address.City))
+								{
+									addressLine += ", " + address.City;
+								}
+								if (address.StateProvinceEnabled && !String.IsNullOrEmpty(address.StateProvinceName))
+								{
+									addressLine += ", " + address.StateProvinceName;
+								}
+								if (address.ZipPostalCodeEnabled && !String.IsNullOrEmpty(address.ZipPostalCode))
+								{
+									addressLine += " " + address.ZipPostalCode;
+								}
+								if (address.CountryEnabled && !String.IsNullOrWhiteSpace(address.CountryName))
+								{
+									addressLine += ", " + address.CountryName;
+								}
+								//how should we render "FormattedCustomAddressAttributes" here?
+								<option value="@(address.Id)">@(addressLine)</option>
+							}
+							<option value="" selected="@Model.NewAddressPreselected">@T("Checkout.NewAddress")</option>
+						</select>
+					</div>
+				</div>
+			}
+			@Html.Widget("op_checkout_shipping_address_middle")
+			<div class="section new-shipping-address" id="shipping-new-address-form">
+				<div class="enter-address">
+					@{
+						var validationSummary = Html.ValidationSummary(true);
+					}
+					@if (!MvcHtmlString.IsNullOrEmpty(validationSummary))
+					{
+						<div class="message-error">@validationSummary</div>
+					}
+					@{
+						var dataDictAddress = new ViewDataDictionary();
+						//Merge ModelState (required for validation)
+						dataDictAddress.ModelState.Merge(ViewData.ModelState);
+						dataDictAddress.TemplateInfo.HtmlFieldPrefix = "ShippingNewAddress";
+						@Html.Partial("_CreateOrUpdateAddress", Model.NewAddress, dataDictAddress)
+					}
+				</div>
+			</div>
+			@Html.Widget("op_checkout_shipping_address_bottom")
+		</div>
+						}
+</div>
+
+
+

@@ -1,0 +1,344 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <Copyright>Copyright © Nop Solutions, Ltd</Copyright>
+    <Company>Nop Solutions, Ltd</Company>
+    <Authors>Nop Solutions, Ltd</Authors>
+    <Version>4.3.0.0</Version>
+    <Description>Nop.Web is also an MVC web application project, a presentation layer for public store and admin area.</Description>
+    <PackageLicenseUrl>https://www.nopcommerce.com/license</PackageLicenseUrl>
+    <PackageProjectUrl>https://www.nopcommerce.com/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nopSolutions/nopCommerce</RepositoryUrl>
+    <RepositoryType>Git</RepositoryType>
+    <!--Set this parameter to true to get the dlls copied from the NuGet cache to the output of your project-->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    <!--When true, compiles and emits the Razor assembly as part of publishing the project-->
+    <RazorCompileOnPublish>false</RazorCompileOnPublish>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Libraries\Nop.Core\Nop.Core.csproj" />
+    <ProjectReference Include="..\..\Libraries\Nop.Data\Nop.Data.csproj" />
+    <ProjectReference Include="..\..\Libraries\Nop.Services\Nop.Services.csproj" />
+    <ProjectReference Include="..\Nop.Web.Framework\Nop.Web.Framework.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- We copy the entire \App_Data directory. But we ignore JSON files and data protection keys  -->
+    <Content Include="App_Data\**" CopyToPublishDirectory="PreserveNewest" Exclude="App_Data\*.json" />
+    <Content Remove="App_Data\*.json" />
+    <Content Update="App_Data\DataProtectionKeys\*.xml" CopyToPublishDirectory="Never" />
+
+    <Compile Remove="Plugins\**;Themes\**" />
+    <Content Remove="Plugins\**;Themes\**" />
+    <EmbeddedResource Remove="Plugins\**;Themes\**" />
+    <None Remove="Plugins\**;Themes\**" />
+    <Content Include="App_Data\logsettings.json" />
+
+    <Content Include="Plugins\bin\placeholder.txt" CopyToPublishDirectory="PreserveNewest" />
+
+    <Content Include="Themes\Cookoncept\Views\Blog\BlogPost.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Blog\List.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Catalog\CategoryTemplate.Cookoncept.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Catalog\CategoryTemplate.ProductsInGridOrLines.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Catalog\ManufacturerAll.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Home\Index.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Product\ProductTemplate.Simple.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Product\_ProductDetailsPictures.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Product\_ProductPrice.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\Components\Footer\Default.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\Components\LanguageSelector\Default.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\Components\PopularProductTags\Default.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\Components\SearchBoxMobile\Default.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\Components\SearchBox\Default.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_CategoryLine.Navigation.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_CategoryLine.TopMenuResponsive.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_CategoryLine.TopMenu.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_Header.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_ProductBox.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_Root.cshtml" />
+
+    <Content Include="Themes\Cookoncept\Views\Shared\_Root.Head.cshtml" />
+    <None Include="Plugins\**" CopyToPublishDirectory="PreserveNewest" />
+
+    <Content Include="Themes\**" CopyToPublishDirectory="PreserveNewest" Exclude="Themes\**\*.config;Themes\**\*.cshtml;Themes\**\*.json" />
+    <None Include="Themes\**" CopyToPublishDirectory="PreserveNewest" />
+
+    <!-- We copy the \Logs directory -->
+    <Content Include="Logs\**" CopyToPublishDirectory="PreserveNewest" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p1.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p10.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p101.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p102.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p103.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p103big.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p104.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p105.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p105b.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p105big.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p106.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p106big.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p107.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p108.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p109.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p11.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p110.old.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p110.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p111.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p112.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p113.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p115.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p12.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p13.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p14.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p15.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p16.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p17.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p18.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p19.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p2.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p20.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p21.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p22.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p23.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p24.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p25.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p26.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p27.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p28.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p29.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p3.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p30.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p31.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p32.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p33.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p34.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p35.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p36.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p37.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p38.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p4.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p5.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p52.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p6.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p7.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p8.png" />
+    <Content Remove="Themes\Cookoncept\Content\images\pictograms\p9.png" />
+    <None Remove="Themes\Cookoncept\Views\Blog\BlogPost.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Blog\List.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Catalog\CategoryTemplate.Cookoncept.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Catalog\CategoryTemplate.ProductsInGridOrLines.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Catalog\ManufacturerAll.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Home\Index.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Product\ProductTemplate.Simple.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Product\_ProductDetailsPictures.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Product\_ProductPrice.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\Components\Footer\Default.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\Components\LanguageSelector\Default.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\Components\PopularProductTags\Default.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\Components\SearchBoxMobile\Default.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\Components\SearchBox\Default.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_CategoryLine.Navigation.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_CategoryLine.TopMenu.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_CategoryLine.TopMenuResponsive.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_Header.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_ProductBox.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_Root.cshtml" />
+    <None Remove="Themes\Cookoncept\Views\Shared\_Root.Head.cshtml" />
+
+    <None Update="Areas\Admin\sitemap.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- This setting fixes the problem caused by this update in the websdk in vs2019
+    https://github.com/aspnet/websdk/commit/7e6b193ddcf1eec5c0a88a9748c626775555273e#diff-edf5a48ed0d4aa5a4289cb857bf46a04
+    Therefore, we restore the standard configuration behavior (there was no copy to the output directory) 
+    in order to avoid the "Duplicate dll" error during publication. 
+    We can also use “ExcludeConfigFilesFromBuildOutput” according to https://github.com/aspnet/AspNetCore/issues/14017 -->
+    <Content Update="**\*.config;**\*.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Plugins\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\lib\fontawesome-free\webfonts\fa-brands-400.svg" />
+    <None Include="wwwroot\lib\fontawesome-free\webfonts\fa-brands-400.woff2" />
+    <None Include="wwwroot\lib\fontawesome-free\webfonts\fa-regular-400.svg" />
+    <None Include="wwwroot\lib\fontawesome-free\webfonts\fa-regular-400.woff2" />
+    <None Include="wwwroot\lib\fontawesome-free\webfonts\fa-solid-900.svg" />
+    <None Include="wwwroot\lib\fontawesome-free\webfonts\fa-solid-900.woff2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Themes\Cookoncept\Views\Blog\BlogPost.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Blog\List.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Catalog\CategoryTemplate.Cookoncept.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Catalog\CategoryTemplate.ProductsInGridOrLines.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Catalog\ManufacturerAll.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Home\Index.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Product\ProductTemplate.Simple.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Product\_ProductDetailsPictures.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Product\_ProductPrice.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\Components\Footer\Default.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\Components\LanguageSelector\Default.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\Components\PopularProductTags\Default.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\Components\SearchBoxMobile\Default.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\Components\SearchBox\Default.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_CategoryLine.Navigation.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_CategoryLine.TopMenuResponsive.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_CategoryLine.TopMenu.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_Header.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_ProductBox.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_Root.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Themes\Cookoncept\Views\Shared\_Root.Head.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- This target execute after "Build" target.
+    We use it to clean up folder with plugins from unnecessary and obsolete libraries. -->
+  <Target Name="NopTarget" AfterTargets="Build">
+    <ItemGroup>
+      <!-- Get plugin description files to get plugin paths -->
+      <PluginsDescription Include="$(MSBuildProjectDirectory)\Plugins\**\plugin.json;" />
+      <!-- Get paths for all plugins -->
+      <PluginsFolders Include="@(PluginsDescription->'%(relativedir)')" />
+
+      <!-- Get all the libraries from the shadow copy folder to remove them,
+        because depending on the settings, this may not happen when the application is starting,
+        but this can lead to unpredictable results during debugging of the project. -->
+      <ShadowCopiesLibraries Include="$(MSBuildProjectDirectory)\Plugins\bin\*.*" Exclude="$(MSBuildProjectDirectory)\Plugins\bin\placeholder.txt" />
+
+      <!-- Get paths for ClearPluginAssemblies project -->
+      <ClearPluginAssemblies Include="$(MSBuildProjectDirectory)\..\..\Build\ClearPluginAssemblies.proj" />
+
+    </ItemGroup>
+    <PropertyGroup>
+      <PluginsFolders>@(PluginsFolders)</PluginsFolders>
+    </PropertyGroup>
+    <!-- Delete libraries from the shadow copy folder -->
+    <Delete Files="@(ShadowCopiesLibraries)" />
+    <!-- When .NET Core builds a project, it copies all referenced libraries to the output folder.
+      For plugins it creates too many unnecessary files that just take up space.
+      At the moment you can't disable this behavior. That's why we have to manually delete all unnecessary libraries from plugin output directories. -->
+    <MSBuild Projects="@(ClearPluginAssemblies)" Properties="PluginPath=$(PluginsFolders)" Targets="NopClear" />
+
+  </Target>
+
+  <PropertyGroup>
+    <!--The common language runtime (CLR) supports two types of garbage collection:
+      workstation garbage collection, which is available on all systems, and server garbage collection,
+      which is available on multiprocessor systems.
+      
+      For single-processor computers, the default workstation garbage collection should be the fastest option.
+      Either workstation or server can be used for two-processor computers.
+      Server garbage collection should be the fastest option for more than two processors.
+      
+      More details about GC you can see here: https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals-->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <!--In workstation or server garbage collection, you can enable concurrent garbage collection,
+      which enables threads to run concurrently with a dedicated thread that performs the garbage
+      collection for most of the duration of the collection.
+      
+      Concurrent garbage collection enables interactive applications to be more responsive by
+      minimizing pauses for a collection. Managed threads can continue to run most of the time while
+      the concurrent garbage collection thread is running. This results in shorter pauses while
+      a garbage collection is occurring.
+      
+      To improve performance when several processes are running, disable concurrent garbage collection.
+      
+      More details here: https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals#concurrent-garbage-collection-->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+</Project>

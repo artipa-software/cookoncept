@@ -1,0 +1,33 @@
+﻿@model CategorySimpleModel
+
+
+@if (@Model != null)
+{
+    <div style="margin-bottom: 10px;">
+
+        @if (@Model.CustomProperties.ContainsKey("img"))
+        {
+            <img src="@Model.CustomProperties["img"]" height="90" style="margin:3px;" />
+        }
+
+        <h3 style="font-weight:bold;">
+            
+            <a href="@Url.RouteUrl("Category", new { SeName = @Model.SeName })">
+                @Model.Name
+            </a>
+        </h3>
+
+
+
+
+        @foreach (var subCategory in @Model.SubCategories)
+        {
+            <a href="@Url.RouteUrl("Category", new { SeName = subCategory.SeName })">
+                @subCategory.Name
+            </a>
+            <br/>
+
+
+        }
+    </div>
+}

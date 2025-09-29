@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Payment methods",
+  "FriendlyName": "GoPay",
+  "SystemName": "Payments.GoPay",
+  "Version": "1.00",
+  "SupportedVersions": [ "4.30" ],
+  "Author": "Jakub Škrobák",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.GoPay.dll",
+  "Description": "This plugin allows paying with GoPay"
+}

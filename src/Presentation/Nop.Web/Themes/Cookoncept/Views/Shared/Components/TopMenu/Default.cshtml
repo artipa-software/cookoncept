@@ -1,0 +1,409 @@
+﻿@inject Nop.Services.Media.IPictureService _pictureService
+@inject Nop.Services.Catalog.ICategoryService _categorySerice
+@inject Nop.Core.Domain.Media.MediaSettings _mediaSettings
+@inject Nop.Services.Catalog.IManufacturerService _manufacturerService
+@inject Nop.Services.Catalog.IProductService _productService
+@inject Nop.Services.Blogs.IBlogService _blogService
+@inject Nop.Web.Factories.IProductModelFactory _productModelFactory
+@inject Nop.Web.Factories.IBlogModelFactory _blogModelFactory
+@inject Nop.Core.IStoreContext _storeContext
+@inject Nop.Core.IWorkContext _workContext
+
+@model TopMenuModel
+<div class="mm-navbar-wrapper">
+    <div class="mm-navbar">
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.HeaderMenuBefore })
+
+        <!--
+    @if (Model.DisplayHomepageMenuItem)
+    {
+        <a href="@Url.RouteUrl("Homepage")">@T("Homepage")</a>
+    }
+    -->
+
+        @if (!Model.UseAjaxMenu)
+        {
+            var rootCategories = Model.Categories.Where(x => x.IncludeInTopMenu).ToList();
+
+
+            @foreach (var category in rootCategories)
+            {
+                var cat = _categorySerice.GetCategoryById(category.Id);
+
+                if (cat.PictureId > 0 && !category.CustomProperties.ContainsKey("img"))
+                    category.CustomProperties.Add("img", _pictureService.GetPictureUrl(cat.PictureId, _mediaSettings.CategoryThumbPictureSize));
+
+                var categoryLineModel = new TopMenuModel.CategoryLineModel
+                {
+                    Category = category
+                };
+
+                @await Html.PartialAsync("_CategoryLine.TopMenu", categoryLineModel)
+            }
+
+
+        }
+        @foreach (var topic in Model.Topics)
+        {
+            if (topic.Name == "Kontakty")
+            {
+                <div class="mm-dropdown">
+                    <div class="mm-dropbtn" onclick="location.href='kontakty';">
+                        @topic.Name
+                    </div>
+
+                    <div class="mm-dropdown-content">
+                        <div class="mm-row">
+                            
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-sm">
+                                        <br />
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr><th>SÍDLO</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+													<td data-title="SÍDLO">Petrohradská 401/12 <br /> 101 00 Praha 10 <br /> Tel: +420 605 121 744 <br /> Tel: +420 605 717 254 <br /> E-mail: <a href="mailto:info@profi-hotel.cz">info@profi-hotel.cz</a> <br /> PONDĚLÍ-PÁTEK: 08:00-16:00</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-sm">
+                                        <br />
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr><th>OBCHODNÍ ODDĚLENÍ</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+													<td data-title="OBCHODNÍ ODDĚLENÍ">Jeremenkova 9 <br /> 742 42 Šenov u Nového Jičína <br /> Tel: +420 605 121 744 <br /> Tel: +420 605 717 254 <br /> E-mail: <a href="mailto: info@profi-hotel.cz">info@profi-hotel.cz</a> <br /> PONDĚLÍ-PÁTEK: 08:00-16:00</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-sm">
+                                        <br />
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr><th>SKLAD</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td data-title="SKLAD">Náměstí 7 <br /> 507 58 Mlázovice <br /> Tel: +420 733 217 487 <br /> <br /> <br /> PONDĚLÍ-PÁTEK: 08:00-17:00</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-sm">
+                                        <br />
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr><th>MCH SERVIS s.r.o.</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td data-title="MCH SERVIS s.r.o">OC MAX Kubíčkova 8<br /> 635 00 Brno <br /> Tel: +420 730 643 261 <br /> <br /> E-mail: <a href="mailto: chadt@mchservis.cz">chadt@mchservis.cz</a> <br /> PONDĚLÍ-PÁTEK: 08:00-16:00</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <a href="@Url.RouteUrl("Topic", new { SeName = topic.SeName })">@topic.Name</a>
+
+            }
+        }
+
+        <a href="@Url.RouteUrl("registerB2B")">B2B</a>
+
+        <!--NEW PRODUCTS-->
+        @if (Model.NewProductsEnabled && Model.DisplayNewProductsMenuItem)
+        {
+            <div class="mm-dropdown">
+                <div class="mm-dropbtn" onclick="location.href='@Url.RouteUrl("NewProducts")';">
+                    @T("Products.NewProducts")
+                </div>
+
+                @{
+                    int columns = 12;
+
+                    var productModels = _productModelFactory.PrepareProductOverviewModels(
+                        _productService.SearchProducts(storeId: _storeContext.CurrentStore.Id,
+                                                        visibleIndividuallyOnly: true,
+                                                        markedAsNewOnly: true,
+                                                        orderBy: Nop.Core.Domain.Catalog.ProductSortingEnum.CreatedOn,
+                                                        pageSize: columns));
+
+                    if (productModels.Count() > 0)
+                    {
+                        <div class="mm-dropdown-content">
+                            <div class="mm-row">
+                                @for (int i = 0; i < columns; i++)
+                                {
+                                    if (productModels.Count() > i)
+                                    {
+                                        <div class="mm-column" style="height:220px;border-bottom:1px dotted #EEE;">
+                                            @await Html.PartialAsync("_Product.MegaMenu", productModels.ElementAt(i))
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="mm-column" style="height:220px;border-bottom:1px dotted #EEE;">
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+        }
+
+
+        @{
+            ManufacturerModel[] manufacturers = new ManufacturerModel[10];
+            int cnt = 0;
+
+            foreach (var manufacturer in Model.Manufacturers)
+            {
+                manufacturers[cnt] = manufacturer;
+
+                cnt++;
+
+                if (cnt >= manufacturers.Length)
+                    break;
+            }
+        }
+
+        <div class="mm-dropdown">
+
+
+            <div class="mm-dropbtn" onclick="location.href='@Url.RouteUrl("ManufacturerList")';">
+                @T("Brands")
+            </div>
+
+
+            <div class="mm-dropdown-content">
+                <div class="mm-row">
+                    <div class="mm-column">
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[0])
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[5])
+                    </div>
+                    <div class="mm-column">
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[1])
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[6])
+                    </div>
+                    <div class="mm-column">
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[2])
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[7])
+                    </div>
+
+                    <div class="mm-column">
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[3])
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[8])
+                    </div>
+                    <div class="mm-column">
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[4])
+                        @await Html.PartialAsync("_Manufacturer.MegaMenu", manufacturers[9])
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        @if (Model.DisplayProductSearchMenuItem)
+        {
+            <a href="@Url.RouteUrl("ProductSearch")">@T("Search")</a>
+        }
+        @if (Model.DisplayCustomerInfoMenuItem)
+        {
+            <a href="@Url.RouteUrl("CustomerInfo")">@T("Account.MyAccount")</a>
+        }
+
+        @if (Model.BlogEnabled && Model.DisplayBlogMenuItem)
+        {
+
+            <div class="mm-dropdown">
+                <div class="mm-dropbtn" onclick="location.href='@Url.RouteUrl("Blog")';">
+                    @T("Blog")
+                </div>
+
+                @{
+                    int columns = 12;
+
+                    var posts = _blogService.GetAllBlogPosts(_storeContext.CurrentStore.Id, _workContext.WorkingLanguage.Id).OrderByDescending(p => p.CreatedOnUtc).Take(columns);
+
+                    var models = posts.Select(p =>
+                    {
+                        var model = new BlogPostModel();
+                        _blogModelFactory.PrepareBlogPostModel(model, p, false);
+                        return model;
+                    }).ToList();
+
+
+
+                    if (models.Count() > 0)
+                    {
+                        <div class="mm-dropdown-content">
+                            <div class="mm-row">
+                                @for (int i = 0; i < columns; i++)
+                                {
+                                    if (models.Count() > i)
+                                    {
+                                        <div class="mm-column" style="height:220px;border-bottom:1px dotted #EEE;">
+                                            <div class="mm-column-inner">
+                                                <div style="margin:3px; min-height:90px;vertical-align:central;">
+                                                    <a href="@Url.RouteUrl("BlogPost", new { SeName = models[i].SeName })" title="@models[i].Title">
+                                                        @if (models[i].PictureModel != null)
+                                                        {
+                                                            <img src="@models[i].PictureModel.ImageUrl" width="110" style="max-height:90px" />
+                                                        }
+                                                        else if (!string.IsNullOrEmpty(@models[i].YoutubeId))
+                                                        {
+                                                            <img src="https://img.youtube.com/vi/@models[i].YoutubeId/default.jpg" style="padding-right:20px;padding-bottom:20px;float:left;" />
+                                                        }
+                                                    </a>
+                                                </div>
+
+                                                <a href="@Url.RouteUrl("Product", new { SeName = @models[i].SeName })">@models[i].Title</a>
+
+
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="mm-column" style="height:220px;border-bottom:1px dotted #EEE;">
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        }
+
+        @if (Model.ForumEnabled && Model.DisplayForumsMenuItem)
+        {
+            <a href="@Url.RouteUrl("Boards")">@T("Forum.Forums")</a>
+        }
+        @if (Model.DisplayContactUsMenuItem)
+        {
+            <a href="@Url.RouteUrl("ContactUs")">@T("ContactUs")</a>
+        }
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.HeaderMenuAfter })
+    </div>
+</div>
+@{
+    var rootCategoriesResponsive = Model.Categories.ToList();
+    //name it "Categories" if we have only categories. Otherwise, "Menu"
+
+    <ul class="top-menu mobile collapse" id="colapseMenu" data-parent="#mobile-header">
+
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.MobHeaderMenuBefore })
+
+        <!--
+        @if (Model.DisplayHomepageMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("Homepage")">@T("Homepage")</a></li>
+        }
+        -->
+        @if (!Model.UseAjaxMenu)
+        {
+            @foreach (var category in rootCategoriesResponsive)
+            {
+                var categoryLineModel = new TopMenuModel.CategoryLineModel
+                {
+                    Category = category,
+                    ResponsiveMobileMenu = true
+                };
+
+                if (categoryLineModel.ResponsiveMobileMenu)
+                    @await Html.PartialAsync("_CategoryLine.TopMenuResponsive", categoryLineModel)
+                    else
+                        @await Html.PartialAsync("_CategoryLine.TopMenu", categoryLineModel)
+
+                    }
+
+        }
+        @foreach (var topic in Model.Topics)
+        {
+            <li><a href="@Url.RouteUrl("Topic", new { SeName = topic.SeName })">@topic.Name</a></li>
+        }
+        @if (Model.NewProductsEnabled && Model.DisplayNewProductsMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("NewProducts")">@T("Products.NewProducts")</a></li>
+        }
+        @if (Model.DisplayProductSearchMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("ProductSearch")">@T("Search")</a></li>
+        }
+        @if (Model.DisplayCustomerInfoMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("CustomerInfo")">@T("Account.MyAccount")</a></li>
+        }
+        @if (Model.BlogEnabled && Model.DisplayBlogMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("Blog")">@T("Blog")</a></li>
+        }
+        @if (Model.ForumEnabled && Model.DisplayForumsMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("Boards")">@T("Forum.Forums")</a></li>
+        }
+        @if (Model.DisplayContactUsMenuItem)
+        {
+            <li><a href="@Url.RouteUrl("ContactUs")">@T("ContactUs")</a></li>
+        }
+
+        <li><a href="@Url.RouteUrl("registerB2B")">B2B</a></li>
+        <li><a href="@Url.RouteUrl("ManufacturerList")">@T("Brands")</a></li>
+
+
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.MobHeaderMenuAfter })
+    </ul>
+
+    @if (Model.UseAjaxMenu)
+    {
+        <script asp-location="Footer">
+        $(document).ready(function () {
+            $('.menu-toggle').on('click', function () {
+                $(this).siblings('.top-menu.mobile').slideToggle('slow');
+            });
+            var localized_data = {
+                AjaxFailure: "@T("MainMenu.AjaxFailure")"
+            };
+            mainMenu.init('@Url.RouteUrl("GetCatalogRoot")', '@Url.RouteUrl("GetCatalogSubCategories")', 'ul.top-menu.notmobile', 'ul.top-menu.mobile', localized_data);
+        });
+        </script>
+
+        Html.AppendScriptParts(ResourceLocation.Footer, "~/js/public.menu.js");
+
+    }
+    else
+    {
+        <script asp-location="Footer">
+            $(document).ready(function () {
+                $('.menu-toggle').on('click', function () {
+                    $(this).siblings('.top-menu.mobile').slideToggle('slow');
+                });
+                $('.top-menu.mobile .sublist-toggle').on('click', function () {
+                    $(this).siblings('.sublist').slideToggle('slow');
+                });
+            });
+        </script>
+
+    }
+
+}

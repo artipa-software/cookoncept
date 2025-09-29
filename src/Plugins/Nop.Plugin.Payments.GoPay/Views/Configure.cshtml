@@ -1,0 +1,79 @@
+﻿@model ConfigurationModel
+
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form asp-controller="PayPalSmartPaymentButtons" asp-action="Configure" method="post">
+    <div class="panel-group">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <p>
+                    Notes
+                    <br />
+                </p>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <nop-label asp-for="ApiUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ApiUrl" asp-required="true" asp-value="@Model.ApiUrl" />
+                        <span asp-validation-for="ApiUrl"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <nop-label asp-for="ClientId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ClientId" asp-required="true" asp-value="@Model.ClientId" />
+                        <span asp-validation-for="ClientId"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <nop-label asp-for="ClientSecret" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ClientSecret" asp-required="true" asp-value="@Model.ClientSecret" />
+                        <span asp-validation-for="ClientSecret"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <nop-label asp-for="GoId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="GoId" asp-required="true" asp-value="@Model.GoId" />
+                        <span asp-validation-for="GoId"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <nop-label asp-for="NotificationUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="NotificationUrl" asp-required="true" asp-value="@Model.NotificationUrl" />
+                        <span asp-validation-for="NotificationUrl"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <nop-label asp-for="ReturnUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ReturnUrl" asp-required="true" asp-value="@Model.ReturnUrl" />
+                        <span asp-validation-for="ReturnUrl"></span>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="col-md-9 col-md-offset-3">
+                        <input type="submit" name="save" class="btn btn-primary" value="@T("Admin.Common.Save")" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

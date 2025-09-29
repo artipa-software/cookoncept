@@ -1,0 +1,165 @@
+﻿@inject Nop.Services.Media.IPictureService _pictureService
+@inject Nop.Services.Catalog.ICategoryService _categorySerice
+@inject Nop.Core.Domain.Media.MediaSettings _mediaSettings
+@inject Nop.Services.Catalog.IProductService _productService
+@inject Nop.Web.Factories.IProductModelFactory _productModelFactory
+
+@model TopMenuModel.CategoryLineModel
+
+    <div class="mm-dropdown">
+
+
+        <div class="mm-dropbtn" onclick="location.href='@Url.RouteUrl("Category", new { SeName = Model.Category.SeName })';">
+
+
+            @if (@Model.Category.CustomProperties.ContainsKey("img"))
+            {
+                <img src="@Model.Category.CustomProperties["img"]" width="30" />
+            }
+
+            @Model.Category.Name
+
+            @if (Model.Category.NumberOfProducts.HasValue)
+            {
+                <text> </text>@T("Categories.TotalProducts", Model.Category.NumberOfProducts.Value)
+            }
+
+        </div>
+
+        <!--
+    <a href="@Url.RouteUrl("Category", new { SeName = Model.Category.SeName })">
+        @Model.Category.Name
+        @if (Model.Category.NumberOfProducts.HasValue)
+        {
+            <text> </text>@T("Categories.TotalProducts", Model.Category.NumberOfProducts.Value)
+        }
+    </a>
+        -->
+        @{
+            if (!Model.ResponsiveMobileMenu)
+            {
+                int columns = 12;
+
+                var subCategoryList = Model.Category.SubCategories.Where(x => x.IncludeInTopMenu);
+
+                if (subCategoryList.Any())
+                {
+                    CategorySimpleModel[] subCategoriesLevel1 = new CategorySimpleModel[columns];
+                    int cnt = 0;
+
+                    foreach (var subCat in subCategoryList)
+                    {
+                        if (!subCat.CustomProperties.ContainsKey("img"))
+                        {
+                            var cat = _categorySerice.GetCategoryById(subCat.Id);
+
+                            if (cat.PictureId > 0)
+                                subCat.CustomProperties.Add("img", _pictureService.GetPictureUrl(cat.PictureId, _mediaSettings.CategoryThumbPictureSize));
+                        }
+
+                        subCategoriesLevel1[cnt] = subCat;
+
+                        cnt++;
+
+                        if (cnt >= subCategoriesLevel1.Length)
+                            break;
+                    }
+
+                    @if (cnt > 0)
+                    {
+                        <div class="mm-dropdown-content">
+                            <div class="mm-row">
+                                <div class="mm-column">
+                                    @await Html.PartialAsync("_Category.MegaMenu", subCategoriesLevel1[0])
+
+                                </div>
+                                <div class="mm-column">
+                                    @await Html.PartialAsync("_Category.MegaMenu", subCategoriesLevel1[1])
+
+                                </div>
+                                <div class="mm-column">
+                                    @await Html.PartialAsync("_Category.MegaMenu", subCategoriesLevel1[2])
+                                </div>
+
+                                <div class="mm-column">
+                                    @await Html.PartialAsync("_Category.MegaMenu", subCategoriesLevel1[3])
+                                </div>
+                                <div class="mm-column">
+                                    @await Html.PartialAsync("_Category.MegaMenu", subCategoriesLevel1[4])
+                                </div>
+                                <div class="mm-column">
+                                    @await Html.PartialAsync("_Category.MegaMenu", subCategoriesLevel1[5])
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                }
+                else
+                {
+
+                    var productIds = _categorySerice.GetProductCategoriesByCategoryId(Model.Category.Id).Take(columns+1).Select(x => x.ProductId);
+
+
+                    ProductOverviewModel[] products = new ProductOverviewModel[columns];
+                    var productModels = _productModelFactory.PrepareProductOverviewModels(_productService.GetProductsByIds(productIds.ToArray()));
+
+                    if (productModels.Count() > 0)
+                    {
+                        <div class="mm-dropdown-content">
+                            <div class="mm-row">
+                                @for (int i = 0; i < columns; i++)
+                                {
+                                    if (productModels.Count() > i)
+                                    {
+                                        <div class="mm-column" style="height:220px;border-bottom:1px dotted #EEE;">
+                                            @await Html.PartialAsync("_Product.MegaMenu", productModels.ElementAt(i))
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="mm-column" style="height:220px;border-bottom:1px dotted #EEE;">
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+
+                }
+            }
+        }
+
+        @{
+            //subcategories
+            var subCategories = Model.ResponsiveMobileMenu ?
+                //responsive (all categories)
+                Model.Category.SubCategories :
+                //standard design (only categories with "IncludeInTopMenu")
+                Model.Category.SubCategories.Where(x => x.IncludeInTopMenu).ToList();
+
+            var levelClass = "";
+            if (Model.Level == 0)
+            {
+                levelClass = "first-level";
+            }
+            if (subCategories.Count > 0)
+            {
+                <div class="sublist-toggle"></div>
+                <ul class="sublist @levelClass">
+                    @foreach (var subCategory in subCategories)
+                    {
+                        var categoryLineModel = new TopMenuModel.CategoryLineModel
+                        {
+                            Category = subCategory,
+                            Level = Model.Level + 1,
+                            ResponsiveMobileMenu = Model.ResponsiveMobileMenu
+                        };
+                        @await Html.PartialAsync("_CategoryLine.TopMenu", categoryLineModel)
+                    }
+                </ul>
+            }
+        }
+
+
+    </div>

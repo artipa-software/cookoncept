@@ -1,0 +1,88 @@
+﻿
+<div class="mobile-mainmenu">
+    <ul class="nav">
+        <li class="nav-item">
+            <a class="nav-link fas fa-bars fa-lg" style="color:white" data-toggle="collapse" href="#colapseMenu" role="button" aria-expanded="false" aria-controls="colapseMenu"></a>
+        </li>
+        <li class="header-logo">
+            @await Component.InvokeAsync("Logo")
+        </li>
+        <li class="nav-item  ml-auto">
+            <a class="nav-link far fa-user fa-lg" style="color:white" data-toggle="collapse" href="#colapseUser" role="button" aria-expanded="false" aria-controls="colapseUser"></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link fas fa-shopping-cart fa-lg" style="color:white" data-toggle="collapse" href="#colapseCart" role="button" aria-expanded="false" aria-controls="colapseCart"></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link fas fa-search fa-lg" style="color:white" data-toggle="collapse" href="#colapseSearch" role="button" aria-expanded="false" aria-controls="colapseSearch"></a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link flag-icon flag-icon-cz" style="height:13px;margin:5px;" data-toggle="collapse" href="#colapseLang" role="button" aria-expanded="false" aria-controls="colapseLang"></a>
+        </li>
+    </ul>
+</div>
+
+<div class="collapse mobile-head" id="colapseUser" data-parent="#mobile-header">
+    <div class="header-upper">
+        <div class="header-links-wrapper">
+            @await Component.InvokeAsync("HeaderLinks")
+            @await Component.InvokeAsync("FlyoutShoppingCart")
+        </div>
+    </div>
+</div>
+
+<div class="collapse mobile-head" id="colapseCart" data-parent="#mobile-header">
+    <div class="header-upper">
+        
+        <div class="header-links-wrapper">
+            @await Component.InvokeAsync("HeaderLinks")
+            @await Component.InvokeAsync("FlyoutShoppingCart")
+        </div>
+    </div>
+</div>
+
+
+<div class="collapse mobile-head" id="colapseSearch" data-parent="#mobile-header">
+    <div class="header-lower">
+        <div class="search-box-mobile store-search-box">
+            @await Component.InvokeAsync("SearchBoxMobile")
+        </div>
+    </div>
+</div>
+
+<div class="collapse mobile-head" id="colapseLang" data-parent="#mobile-header">
+    <div class="header-selectors-wrapper">
+        @await Component.InvokeAsync("LanguageSelector")
+    </div>
+</div>
+
+
+
+
+
+<div class="header">
+    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.HeaderBefore })
+    <div class="header-upper">
+        <div class="header-selectors-wrapper">
+            @await Component.InvokeAsync("TaxTypeSelector")
+            @await Component.InvokeAsync("CurrencySelector")
+            @await Component.InvokeAsync("LanguageSelector")
+            @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.HeaderSelectors })
+        </div>
+        <div class="header-links-wrapper">
+            @await Component.InvokeAsync("HeaderLinks")
+            @await Component.InvokeAsync("FlyoutShoppingCart")
+        </div>
+    </div>
+    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.HeaderMiddle })
+    <div class="header-lower">
+        <div class="header-logo">
+            @await Component.InvokeAsync("Logo")
+        </div>
+        <div class="search-box store-search-box">
+            @await Component.InvokeAsync("SearchBox")
+        </div>
+    </div>
+    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.HeaderAfter })
+</div>

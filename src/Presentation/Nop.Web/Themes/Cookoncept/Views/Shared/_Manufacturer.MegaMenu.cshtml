@@ -1,0 +1,32 @@
+﻿@model ManufacturerModel
+
+
+@if (@Model != null && !@Model.PictureModel.IsDefault)
+{
+
+    <div style="height: 200px; line-height: 200px; text-align: center;">
+
+
+        <div style="display: inline-block; line-height: normal; vertical-align: middle;">
+
+            
+            <a href="@Url.RouteUrl("Manufacturer", new { SeName = Model.SeName })" title="@Model.PictureModel.Title">
+
+                @if (!Model.PictureModel.ImageUrl.EndsWith("default-image_420.png"))
+                {
+                    <img alt="@Model.PictureModel.AlternateText" src="@Model.PictureModel.ImageUrl" title="@Model.PictureModel.Title"
+                         style="width:90%;padding:10px;vertical-align:middle;" />
+                }
+                else
+                {
+                    <h2>
+                        @Model.Name
+                    </h2>
+                }
+            </a>
+            
+        </div>
+
+
+    </div>
+}
